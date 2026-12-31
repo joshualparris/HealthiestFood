@@ -14,6 +14,8 @@ test('pantry cook-up registers in native recipe engine with measured steps and p
  assert.deepEqual(Array.from(r.ingredients.slice(0,3),x=>x[0]),[175,200,250]);
  assert.ok(ctx.window.FoodIngredients.allergensFor(r).contains.includes('fish'));
  assert.ok(ctx.window.FoodIngredients.allergensFor(r).contains.includes('soy'));
+ for(const [i,water] of [[0,450],[1,500],[2,750]]){const detail=ctx.window.RecipeMethods.describe(r,r.steps[i],10);assert.ok(detail.includes(water+" mL"));assert.doesNotMatch(detail,/depends on the packet|cook to packet directions/i);}
+ assert.equal(r.steps[0].minutes,25);
  assert.match(ctx.window.RecipeMethods.describe(r,r.steps[0],10),/175 g/);
  assert.match(app,/openCook\(requestedCook\)/);
 });
