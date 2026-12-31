@@ -10,6 +10,7 @@
 })(typeof window!=="undefined"?window:null,function(){
  "use strict";
  const DATA={
+  "pantry-ten": [[0,"Cook the brown rice","When the rinsed rice reaches a gentle covered simmer","Check packet timing and tenderness; chill promptly if finished early","cook"],[1,"Cook the quinoa","When the rinsed quinoa begins its covered simmer","Check absorption and tenderness; rest covered off heat for five minutes","cook"],[2,"Cook the red lentils","When the rinsed lentils start gently simmering","Check tenderness, stir and drain any excess water","cook"],[4,"Soften the onions and carrots","When the vegetables go into the two oiled pans","Check the onions are softened and carrots are beginning to soften","cook"],[5,"Simmer the seafood tomato base","When the tomato, beans and vegetables are simmering","Check frozen vegetables are fully cooked; fold in fish and quinoa and heat through","cook"],[6,"Heat the tofu lentil curry","When the tofu, chickpeas, lentils and vegetable sauce simmer","Check everything is fully hot and frozen vegetables cooked according to the packet","cook"]],
   "a": [
     [
       0,
