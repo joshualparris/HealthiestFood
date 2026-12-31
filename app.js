@@ -26,10 +26,11 @@ const recipe=id=>R.find(r=>r.id===id)||R[0];
 let selected=recipe(state.selected).id,servings=5,search="",shopFilter="remaining";
 let cook=null;
 const kitchenPrefs=window.HealthiestFoodReleases?.prefs(localStorage)||{large:true,checks:true};
-const CURSOR_KEY="healthiestfood-cook-position-v1",ACTION_KEY="healthiestfood-cook-actions-v1",YIELD_KEY="healthiestfood-cook-yields-v1";
-function localObject(key){try{const v=JSON.parse(localStorage.getItem(key)||"{}");return v&&typeof v==="object"&&!Array.isArray(v)?v:{}}catch{return {}}}
+const CURSOR_KEY="good-food-cook-position-v1",ACTION_KEY="good-food-cook-actions-v1",YIELD_KEY="good-food-cook-yields-v1";
+function localObject(key){try{const v=JSON.parse(localStorage.getItem(key)||localStorage.getItem(key.replace(/^good-food-/,"healthiestfood-"))||"{}");return v&&typeof v==="object"&&!Array.isArray(v)?v:{}}catch{return {}}}
 function storeObject(key,v){try{localStorage.setItem(key,JSON.stringify(v));}catch{}}
 const cursors=localObject(CURSOR_KEY),actionChecks=localObject(ACTION_KEY),yieldWeights=localObject(YIELD_KEY);
+function clearCookActions(id){for(const k of Object.keys(actionChecks))if(k.startsWith("kitchen-20261231:"+id+":"))delete actionChecks[k];storeObject(ACTION_KEY,actionChecks);if(id==="pantry-ten"){for(const k of Object.keys(yieldWeights))delete yieldWeights[k];storeObject(YIELD_KEY,yieldWeights);}}
 function saveCursor(){if(cook&&cook.index<recipe(cook.id).steps.length){cursors[cook.id]=cook.index;storeObject(CURSOR_KEY,cursors);}}
 function savedStep(id){const n=cursors[id];return Number.isInteger(n)&&n>=0&&n<recipe(id).steps.length?n:0;}
 function actionKey(){return "kitchen-20261231:"+cook.id+":"+cook.portions+":"+cook.index;}
@@ -284,7 +285,7 @@ function closeCook(){
  // No timer cancellation: countdowns remain available from the floating badge.
  void releaseWakeLock();
  updateTimerDisplays();
- if(lastFocus?.focus)lastFocus.focus();
+ if(location.hash==="#recipes"){renderDetail();const resume=$("[data-resume-cook='"+lastCookRecipe+"']");const start=$("[data-start='"+lastCookRecipe+"']");(resume||start||lastFocus)?.focus();}else if(lastFocus?.focus)lastFocus.focus();
 }
 function renderCook(){
  if(!cook)return;
@@ -321,7 +322,7 @@ function renderCook(){
   '<p class="timer-safety">This is a reminder, not proof that food is cooked or safely cooled. Other timers keep running when you press Next. Browser lock-screen alerts are not guaranteed.</p>'+
   '</section>':
   '<p class="evidence-chip" style="margin-top:20px">No countdown for this safety/finishing step.</p>';
- $("#cookContent").innerHTML=h+p+control+board+'<div class="cook-body"><div class="cook-stepcount">STEP '+(cook.index+1)+' OF '+r.steps.length+' · '+cook.portions+' portions</div><h3 tabindex="-1" id="cookStepHeading">'+escapeHTML(step.title)+'</h3>'+(r.id==="pantry-ten"?'<p class="kitchen-equipment"><strong>Equipment:</strong> '+escapeHTML(pantryGear[cook.index]||"")+'</p>':'')+(cook.index===0&&coolingNotice?'<p class="kitchen-step-hint">Before starting: check space in the fridge for all hot portions.</p>':'')+stepQuantities+timerHelp+stepActions+portionMarkup(cook.index)+'<div class="cook-tip"><strong>✳</strong><span>'+escapeHTML(step.tip)+'</span></div><details class="kitchen-extras"><summary>Ingredient checklist, scaling &amp; food safety</summary>'+prep+capacityMarkup+'<div class="cook-scale-note">'+escapeHTML(window.RecipeScale.caution(r,cook.portions))+'</div></details></div><footer class="cook-footer"><button class="btn btn-outline" id="prevStep" '+(cook.index===0?'disabled':'')+'>← Previous</button><button class="btn btn-primary" id="nextStep">'+(last?'Finish this batch ✓':'Next step →')+'</button></footer>';
+ $("#cookContent").innerHTML=h+p+control+board+'<div class="cook-body"><div class="cook-stepcount">STEP '+(cook.index+1)+' OF '+r.steps.length+' · '+cook.portions+' portions</div><h3 tabindex="-1" id="cookStepHeading">'+escapeHTML(step.title)+'</h3>'+(r.id==="pantry-ten"?'<p class="kitchen-equipment"><strong>Equipment:</strong> '+escapeHTML(pantryGear[cook.index]||"")+'</p>':'')+(cook.index===0&&coolingNotice?'<p class="kitchen-step-hint">Before starting: check space in the fridge for all hot portions.</p>':'')+stepQuantities+prep+timerHelp+stepActions+portionMarkup(cook.index)+'<div class="cook-tip"><strong>✳</strong><span>'+escapeHTML(step.tip)+'</span></div><div id="foodHandlingMount" class="handling-mount"></div><details class="kitchen-extras"><summary>Scaling &amp; food safety</summary>'+capacityMarkup+'<div class="cook-scale-note">'+escapeHTML(window.RecipeScale.caution(r,cook.portions))+'</div></details></div><footer class="cook-footer"><button class="btn btn-outline" id="prevStep" '+(cook.index===0?'disabled':'')+'>← Previous</button><button class="btn btn-primary" id="nextStep">'+(last?'Finish this batch ✓':'Next step →')+'</button></footer>';
  renderTimerBoard();updateWakeButton();window.FoodHandlingUI?.mount(r.id);
 }
 function stepChange(by){
@@ -356,7 +357,7 @@ document.addEventListener("click",e=>{
  if(e.target.closest("#closeCook")){closeCook();return}
  if(e.target.closest("#readCookStep")&&cook&&window.speechSynthesis){const r=recipe(cook.id),s=r.steps[cook.index];if(s){window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s.title+". "+window.RecipeMethods.actions(r,s,cook.portions).join(" "));u.lang="en-AU";window.speechSynthesis.speak(u);}return;}
  if(e.target.closest("[data-resume-cook]")){const id=e.target.closest("[data-resume-cook]").dataset.resumeCook;if(R.some(x=>x.id===id))openCook(id,savedStep(id));return;}
- if(e.target.closest("[data-restart-cook]")){const id=e.target.closest("[data-restart-cook]").dataset.restartCook;if(!R.some(x=>x.id===id))return;if(!confirm("Restart this recipe's navigation and action checks? Existing timers and ingredient checks are kept."))return;delete cursors[id];storeObject(CURSOR_KEY,cursors);for(const k of Object.keys(actionChecks))if(k.startsWith("kitchen-20261231:"+id+":"))delete actionChecks[k];storeObject(ACTION_KEY,actionChecks);openCook(id,0);return;}
+ if(e.target.closest("[data-restart-cook]")){const id=e.target.closest("[data-restart-cook]").dataset.restartCook;if(!R.some(x=>x.id===id))return;if(!confirm("Restart this recipe's navigation and action checks? Existing timers and ingredient checks are kept."))return;delete cursors[id];storeObject(CURSOR_KEY,cursors);clearCookActions(id);openCook(id,0);return;}
  if(e.target.closest("#nextStep")){stepChange(1);return}
  if(e.target.closest("#prevStep")){stepChange(-1);return}
  if(e.target.closest("#resetPrep") && cook){delete state.prepped[cook.id];save();renderCook();return}
@@ -365,7 +366,7 @@ document.addEventListener("click",e=>{
  if(e.target.closest("#timerReset")){const id=currentTimerId();if(id)handleTimerAction("reset",id);return}
  const timerButton=e.target.closest("[data-timer-action]");if(timerButton){handleTimerAction(timerButton.dataset.timerAction,timerButton.dataset.timerId);return}
  if(e.target.closest("#floatingTimers")){const first=Object.values(timers).sort((a,b)=>(a.status==="running"?0:a.status==="done"?1:2)-(b.status==="running"?0:b.status==="done"?1:2))[0];if(first)openCook(first.recipeId,first.stepIndex);return}
- if(e.target.closest("#finishCook")){if(!cook)return;const required=window.FoodSafety.checklist(recipe(cook.id),cook.portions);if(!required.every(x=>cook.safetyChecked.includes(x.id))){toast("Finish the food-safety checklist before marking the batch complete.");return;}if(!state.finished.includes(cook.id))state.finished.push(cook.id);const finishedId=cook.id;save();closeCook();delete cursors[finishedId];storeObject(CURSOR_KEY,cursors);toast("Cook-up checklist acknowledged. Food safety depends on actual handling and temperatures.");return}
+ if(e.target.closest("#finishCook")){if(!cook)return;const required=window.FoodSafety.checklist(recipe(cook.id),cook.portions);if(!required.every(x=>cook.safetyChecked.includes(x.id))){toast("Finish the food-safety checklist before marking the batch complete.");return;}if(!state.finished.includes(cook.id))state.finished.push(cook.id);const finishedId=cook.id;save();closeCook();delete cursors[finishedId];storeObject(CURSOR_KEY,cursors);clearCookActions(finishedId);if(location.hash==="#recipes")renderDetail();toast("Cook-up checklist acknowledged. Food safety depends on actual handling and temperatures.");return}
  if(e.target.closest("#copyShop")){copyShop();return}
  if(e.target.closest("#printShop")){window.print();return}
  if(e.target.closest("#resetProgress")){resetAll();return}
