@@ -17,6 +17,18 @@ Based on [History of meals](https://docs.google.com/document/d/1Abj55pWO3rsC_oEF
 | 15 August 2026 | Salmon, red lentil, quinoa & vegetable bowls | 10 planned | Container-preparation photo and exact fact-checked recipe. |
 | 5 September 2026 | Salmon, bean & roast-vegetable quinoa bowls | **18 actual** | Explicit actual batch yield; the exact original *design* called for 10 portions. |
 
+| 31 December 2026 | Seafood quinoa and bean bowls (5) + red lentil, tofu and vegetable curry (5) | **10 actual** | Photographs of both cooked batches and all ten filled containers; owner reported following the recipe exactly and that both tasted great. Reported portion weights total 6,995 g; tare not explicitly confirmed. [Guided recipe](https://healthiest-food.vercel.app/index.html?cook=pantry-ten#recipes). |
+
+## Measured cook-up — 31 December 2026
+
+| Batch | Reported individual weights (g) | Total (g) | Mean (g) |
+|---|---|---:|---:|
+| A — seafood quinoa | 786, 649, 693, 662, 623 | 3,413 | 682.6 |
+| B — red lentil tofu curry | 738, 676, 660, 651, 857 | 3,582 | 716.4 |
+| Combined | 10 filled containers | 6,995 | 699.5 |
+
+These are owner-reported scale readings, not independently confirmed net food weights; container tare was not explicitly confirmed. Both recipes were reported to taste great. No additional shopping was reported. This is evidence of successful cooking and portioning, not a nutritional laboratory analysis, verified cooling temperature, or consumption record. Actual individual ingredient weights and cooking durations were not recorded separately. Photos remain in the conversation and are not published here.
+
 ## Additional preparation evidence that cannot identify exact recipes
 
 - **5 May 2025:** photo of six filled meal containers, cook date and recipe uncertain.
