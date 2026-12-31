@@ -3,7 +3,7 @@
  * guidance as current. Cache only same-origin static assets, never personal data.
  * An offline copy is a convenience, NOT current supermarket/product information.
  */
-const CACHE_NAME="healthiestfood-shell-20261231-kitchen-v1";
+const CACHE_NAME="healthiestfood-root-shell-20261231-kitchen-v2";
 const ASSETS=[
  "./","./index.html","./settings.html","./settings.js","./release-registry.js","./kitchen-upgrade.css","./legacy-recipes.js","./legacy-main.js","./recipes-classic.html","./workflow-v2-core.js","./workflow-v2-ui.js","./user-recipes.js","./cloud-config.js","./cloud-sync.js","./cloud-sync-ui.js","./smart-kitchen.html","./smart-kitchen-core.js","./smart-kitchen.js","./ten-lunch-cook.html","./ten-lunch-legacy.js","./ten-lunch-planner.js","./longevity.html","./cooking-methods.html","./freezer-labels.html","./site.css","./site-data.js",
  "./whole-day-data.js","./ingredient-catalogue.js",
@@ -24,7 +24,7 @@ self.addEventListener("install",event=>{
  ).then(()=>self.skipWaiting()));
 });
 self.addEventListener("activate",event=>{
- event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("healthiestfood-shell-")&&k!==CACHE_NAME).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
+ event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("healthiestfood-root-shell-")&&k!==CACHE_NAME).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
 });
 self.addEventListener("fetch",event=>{
  const req=event.request;

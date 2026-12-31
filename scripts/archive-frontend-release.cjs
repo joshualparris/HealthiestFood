@@ -1,0 +1,30 @@
+#!/usr/bin/env node
+'use strict';
+// Run BEFORE changing a verified release: node scripts/archive-frontend-release.cjs <id> <commit> "<name>" "<description>"
+const fs=require('node:fs'),path=require('node:path'),{execFileSync}=require('node:child_process');
+const root=path.resolve(__dirname,'..');process.chdir(root);
+const [id,ref,name,description]=process.argv.slice(2);
+if(!id||!/^\d{4}-\d{2}-\d{2}-[a-z0-9-]{1,50}$/.test(id)||!ref||!name||!description)throw Error('Supply a date-based ID, verified commit, display name and description.');
+const git=(...args)=>execFileSync('git',args,{maxBuffer:100*1024*1024});
+const commit=git('rev-parse','--verify',ref+'^{commit}').toString().trim();
+const dir=path.join(root,'releases',id),reg=path.join(root,'release-registry.js');
+if(fs.existsSync(dir))throw Error('Release already archived; never overwrite a historical version.');
+const registry=fs.readFileSync(reg,'utf8');
+if(registry.includes('"'+id+'"'))throw Error('Release ID already registered');
+const names=git('ls-tree','--name-only','-z',commit).toString().split('\0').filter(n=>/^[a-z0-9][a-z0-9.-]*\.(html|js|css|webp|svg|webmanifest)$/i.test(n)&&!/^file_|^render-music-server\.js$|^cloudflare-/i.test(n));
+for(const n of ['index.html','app.js','site.css','service-worker.js'])if(!names.includes(n))throw Error('Source release missing '+n);
+const data=new Map(names.map(n=>[n,git('show',commit+':'+n)]));
+let html=data.get('index.html').toString().replace(/<!-- RELEASE_REDIRECT_START -->[\s\S]*?<!-- RELEASE_REDIRECT_END -->/g,'');
+if(html.includes('location.replace(v.path+location.search+location.hash)'))throw Error('Archive redirect must be removed; check markers');
+html=html.replace(/href="settings\.html"/g,'href="../../settings.html"');
+if(!html.includes('../../settings.html'))html=html.replace('<button id="resetProgress"','<a class="icon-button" href="../../settings.html" aria-label="Settings and versions">⚙</a><button id="resetProgress"');
+if(!html.includes('../../settings.html'))throw Error('Cannot insert escape link');
+data.set('index.html',Buffer.from(html));
+data.set('settings.html',Buffer.from('<!doctype html><html lang="en-AU"><meta charset="utf-8"><title>Settings</title><meta http-equiv="refresh" content="0;url=../../settings.html"><a href="../../settings.html">Open current settings</a></html>'));
+let worker=data.get('service-worker.js').toString().replace(/const CACHE_NAME="[^"]+";/,'const CACHE_NAME="healthiestfood-archive-'+id+'-shell-v1";').replace(/k\.startsWith\("healthiestfood-[^"]+"\)/,'k.startsWith("healthiestfood-archive-'+id+'-shell-")');
+if(!worker.includes('healthiestfood-archive-'+id+'-shell-'))throw Error('Cannot isolate release cache');data.set('service-worker.js',Buffer.from(worker));
+const entry=JSON.stringify({id,name,description,path:'releases/'+id+'/index.html',commit});
+const anchor=/\n (\{id:"latest"[^\n]+\},)/;if(!anchor.test(registry))throw Error('Current release registry format changed');
+const updated=registry.replace(anchor,m=>m+'\n '+entry+',');
+fs.mkdirSync(dir,{recursive:true});for(const [n,contents] of data)fs.writeFileSync(path.join(dir,n),contents,{flag:'wx'});fs.writeFileSync(reg,updated);
+console.log('Archived '+data.size+' public assets from '+commit+'. Review registry, run tests and commit archive with the next release. No deployment performed.');
