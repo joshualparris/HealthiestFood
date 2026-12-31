@@ -419,9 +419,9 @@ async function main(){
       assert.equal(await ingredient.isChecked(),true);
       assert.match(await page.locator('.cook-prep summary').innerText(),/6 portions/);
     });
-    await check('57 explicitly explained recipe timers, including the screenshot 7-minute prep reminder',async()=>{
+    await check('63 explicitly explained recipe timers, including the screenshot 7-minute prep reminder',async()=>{
       const result=await page.evaluate(()=>window.RecipeTimerPurposes.validate(window.FOOD_DATA.recipes));
-      assert.equal(result.timedSteps,57);
+      assert.equal(result.timedSteps,63);
       await page.locator('#prevStep').click();
       const heading=page.locator('.timer-purpose');
       assert.match(await heading.innerText(),/OPTIONAL PREPARATION REMINDER · 7 MINUTES/);
