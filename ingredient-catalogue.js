@@ -12,6 +12,16 @@
  "use strict";
  const VERSION="ingredient-catalogue-v1";
  const entries=[
+{"id":"fish-pantry-sardines","variants":[["tins","King Oscar sardines in water, 105 g tins"]],"allergens":["fish"],"note":"Actual drained weight not measured."},
+{"id":"fish-pantry-salmon","variants":[["tins","small salmon tins in springwater"]],"allergens":["fish"],"note":"Actual drained weight not measured."},
+{"id":"legume-pantry-mixed-beans","variants":[["tins","four-bean mix, 400–420 g tins"]],"note":"Drain and rinse; actual drained weight not measured."},
+{"id":"legume-pantry-chickpeas","variants":[["tins","canned chickpeas, 400–420 g tin"]],"note":"Drain and rinse; actual drained weight not measured."},
+{"id":"vegetable-pantry-mixed-canned","variants":[["tins","canned mixed vegetables, 400–420 g tins"]],"note":"Drain and rinse; actual drained weight not measured."},
+{"id":"vegetable-pantry-mixed-frozen","variants":[["g","frozen mixed vegetables (if available)"]],"note":"Vegetable blend unverified."},
+{"id":"vegetable-pantry-tomatoes","variants":[["g","plain chopped canned tomatoes"]],"note":"Product sodium not verified."},
+{"id":"condiment-pantry-pasta-sauce","variants":[["g","tomato pasta sauce"]],"note":"Check label; no exact full nutrition model."},
+{"id":"herb-pantry-garlic-paste","variants":[["g","garlic paste"]],"note":"Check actual product label."},
+{"id":"spice-pantry-curry","variants":[["tsp","curry powder (if available)"]],"note":"Check blend label and allergens."},
   {
     "id": "condiment-tamari",
     "variants": [
