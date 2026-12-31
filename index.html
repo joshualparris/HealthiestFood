@@ -14,6 +14,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400,20,1;9..144,600,20,1;9..144,700,20,1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="kitchen-upgrade.css">
+  <script src="release-registry.js"></script>
+  <script>(function(){try{var v=window.HealthiestFoodReleases.selected(localStorage);if(v.id!=="latest")location.replace(v.path+location.search+location.hash);}catch(e){}}());</script>
   <script src="site-data.js" defer></script>
   <script src="whole-day-data.js" defer></script>
   <script src="ingredient-catalogue.js" defer></script>
@@ -68,7 +71,7 @@
         <a href="#science" data-route="science" class="nav-link">The science</a>
         <a href="#media" data-route="media" class="nav-link">Podcasts & videos</a><a href="#lab" data-route="lab" class="nav-link">Cooking methods</a>
       </nav>
-      <button id="resetProgress" class="icon-button small-reset" aria-label="Reset saved progress" title="Reset shopping and cooking progress">↺</button>
+      <a class="icon-button kitchen-settings-link" href="settings.html" aria-label="Settings and versions" title="Settings and versions">⚙ <span>Settings</span></a><button id="resetProgress" class="icon-button small-reset" aria-label="Reset saved progress" title="Reset shopping and cooking progress">↺</button>
     </div>
   </header>
 
@@ -206,7 +209,7 @@
     </div>
   </div>
 
-  <footer class="site-footer"><div class="footer-inner"><div><strong>good food<span>.</span></strong><p>Made for the long game. Rooted in evidence, grounded in real life.</p></div><div><a href="#science">Sources & safety</a><a href="#media">Podcasts & videos</a><a href="cooking-methods.html">Cooking methods ↗</a><a href="ten-lunch-cook.html">Cook 10 lunches ↗</a><a href="smart-kitchen.html">Smart Kitchen ↗</a><a href="longevity.html">Longevity guide ↗</a><a href="health-hub.html">My health hub ↗</a><a href="https://github.com/joshualparris/HealthiestFood" target="_blank" rel="noopener noreferrer">GitHub ↗</a><small>V6 · Updated 16 Oct 2026 · All prices indicative</small></div></div></footer>
+  <footer class="site-footer"><div class="footer-inner"><div><strong>good food<span>.</span></strong><p>Made for the long game. Rooted in evidence, grounded in real life.</p></div><div><a href="#science">Sources & safety</a><a href="#media">Podcasts & videos</a><a href="cooking-methods.html">Cooking methods ↗</a><a href="ten-lunch-cook.html">Cook 10 lunches ↗</a><a href="smart-kitchen.html">Smart Kitchen ↗</a><a href="longevity.html">Longevity guide ↗</a><a href="health-hub.html">My health hub ↗</a><a href="https://github.com/joshualparris/HealthiestFood" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="settings.html">Settings &amp; website versions ↗</a><small>Kitchen upgrade · 31 Dec 2026 · All prices indicative</small></div></div></footer>
   <nav class="mobile-nav" aria-label="Mobile navigation">
     <button type="button" data-goto="home" aria-label="Home" title="Home"><span aria-hidden="true">⌂</span><small class="nav-label" aria-hidden="true">Home</small></button>
     <button type="button" data-goto="recipes" aria-label="Cook: recipes and cooking" title="Cook"><span aria-hidden="true">♨</span><small class="nav-label" aria-hidden="true">Cook</small></button>

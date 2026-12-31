@@ -1,0 +1,26 @@
+/* Kitchen interface upgrade — kept separate so archived versions retain their styles. */
+.kitchen-settings-link{display:inline-flex;align-items:center;justify-content:center;gap:.3rem;min-width:44px;min-height:44px;text-decoration:none;flex-shrink:0}
+.kitchen-settings-link span{font-size:.8rem}
+.kitchen-cook-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 16px;background:#eef3e9;border-bottom:1px solid #d5e0ce;color:#244a35}
+.kitchen-cook-controls select{max-width:100%;min-height:44px;flex:1 1 180px;background:white;border:1px solid #94aa90;border-radius:9px;padding:8px;color:#183e32}
+.kitchen-cook-controls a,.kitchen-cook-controls button{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:8px 12px;background:white;color:#183e32;border:1px solid #94aa90;border-radius:9px;font-weight:650;text-decoration:none}
+.kitchen-cook-controls label{font-weight:700;font-size:.85rem}
+.kitchen-equipment{padding:10px 14px;border-left:3px solid #72936c;background:#f0f5ea;margin:8px 0 12px;font-size:.95rem;color:#284b37}
+.kitchen-step-hint{margin:8px 0;color:#2c513d;font-weight:600;font-size:.9rem}
+.kitchen-cook .cook-body{padding-top:16px}
+.kitchen-cook .cook-body h3{scroll-margin-top:12px}
+.kitchen-cook .cook-action-list>li{font-size:16px;line-height:1.55}
+.kitchen-cook.kitchen-large .cook-action-list>li{font-size:19px;line-height:1.55}
+.kitchen-cook.kitchen-large .step-measures li{font-size:17px}
+.kitchen-cook .cook-footer .btn,.kitchen-cook .timer-button{min-height:44px}
+.kitchen-cook .cook-action-list>li label{display:flex;align-items:flex-start;gap:10px;cursor:pointer}
+.kitchen-cook .cook-action-list input{width:22px;height:22px;flex:0 0 22px;accent-color:#225e43;margin:4px 0 0}
+.kitchen-cook .cook-action-list>li.kitchen-checked{background:#e5efdf;color:#405a44}
+.kitchen-cook .cook-action-list>li.kitchen-checked .action-copy{text-decoration:line-through}
+.kitchen-cook .kitchen-extras{margin:12px 0}
+.kitchen-cook .kitchen-extras>summary{font-weight:750;cursor:pointer;padding:14px 8px;min-height:44px}
+.kitchen-cook .timer-purpose{margin:12px 0}
+.kitchen-cook .kitchen-portion{padding:14px;background:#eef4e9;border:1px solid #c6d8c0;border-radius:12px;margin:18px 0}
+.kitchen-portion input{width:100%;max-width:14rem;min-height:44px;padding:8px;border:1px solid #8da78b;border-radius:8px;background:white;color:#183e32}
+.kitchen-portion output{display:block;font-size:1.15rem;font-weight:750;margin-top:8px}
+@media(max-width:540px){.kitchen-settings-link span{display:none}.kitchen-cook-controls{padding:6px 12px;gap:6px}.kitchen-cook-controls a,.kitchen-cook-controls button{padding:6px 9px;font-size:.85rem}.kitchen-cook.kitchen-large .cook-action-list>li{font-size:17px}.kitchen-cook .cook-header h2{font-size:clamp(21px,5.5vw,28px)}}
