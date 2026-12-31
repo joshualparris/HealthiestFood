@@ -11,7 +11,7 @@ test('HF-003: 151 recipe lines resolve without fuzzy matching and preserve old t
  const info=C.verify(R);
  assert.equal(info.version,'ingredient-catalogue-v1');
  assert.equal(info.recipes,17);assert.equal(info.lines,151);
- assert.equal(info.variants,99);assert.equal(info.identities,62);
+ assert.equal(info.variants,109);assert.equal(info.identities,72);
  assert.equal(JSON.stringify(R.map(r=>r.ingredients)),before,'Historical recipe values must not be rewritten');
  for(const r of R){
   assert.equal(r.ingredients.length,r.ingredientRecords.length,r.id);
