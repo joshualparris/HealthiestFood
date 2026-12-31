@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#143d33">
+  <meta name="description" content="Evidence-led breakfasts, lunches, dinners and snacks for Dubbo with editable day-and-time scheduling, guided cooking timers and transparent nutrition research.">
+  <meta property="og:title" content="Good Food, Long Game — evidence-led cooking">
+  <meta property="og:description" content="Breakfasts, lunches, dinners and snacks with a calendar-aware meal planner.">
+  <title>Good Food, Long Game | HealthiestFood</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400,20,1;9..144,600,20,1;9..144,700,20,1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
+  <script src="site-data.js" defer></script>
+  <script src="whole-day-data.js" defer></script>
+  <script src="ingredient-catalogue.js" defer></script>
+  <script src="workflow-v2-core.js" defer></script>
+  <script src="user-recipes.js" defer></script>
+  <script src="recipe-methods.js" defer></script>
+  <script src="timers.js" defer></script>
+  <script src="recipe-timer-purposes.js" defer></script>
+  <script src="recipe-scale.js" defer></script>
+  <script src="afcd3-selected.js" defer></script>
+  <script src="afcd3-foods.js" defer></script>
+  <script src="nutrient-ledger.js" defer></script>
+  <script src="nutrition-coverage.js" defer></script>
+  <script src="whole-day-analysis.js" defer></script>
+  <script src="science-evidence-register.js" defer></script>
+  <script src="cook-trial.js" defer></script>
+  <script src="food-safety.js" defer></script>
+  <script src="food-handling-log.js" defer></script>
+  <script src="food-handling-ui.js" defer></script>
+  <script src="local-backup.js" defer></script>
+  <script src="offline-ready.js" defer></script>
+  <script src="media-data.js" defer></script>
+  <script src="podcast-streams.js" defer></script>
+  <script src="podcast-player.js" defer></script>
+  <script src="music-tags.js" defer></script>
+  <script src="music-cooking.js" defer></script>
+  <script src="media-library.js" defer></script>
+  <script src="app-pages.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="food-shopping.js" defer></script>
+  <script src="custom-shopping.js" defer></script>
+  <script src="pantry-lots.js" defer></script>
+  <script src="food-planner.js" defer></script>
+  <script src="whole-day-report.js" defer></script>
+  <script src="site-audit.js" defer></script>
+  <script src="legacy-recipes.js" defer></script>
+  <script src="legacy-main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#home">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span>good food<span class="brand-period">.</span><small>THE LONG GAME</small></span>
+      </a>
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#home" data-route="home" class="nav-link active">Discover</a>
+        <a href="#recipes" data-route="recipes" class="nav-link">Recipes</a>
+        <a href="#plan" data-route="plan" class="nav-link">My plan</a>
+        <a href="#shop" data-route="shop" class="nav-link">Shopping list</a>
+        <a href="#science" data-route="science" class="nav-link">The science</a>
+        <a href="#media" data-route="media" class="nav-link">Podcasts & videos</a><a href="#lab" data-route="lab" class="nav-link">Cooking methods</a>
+      </nav>
+      <a class="icon-button" href="../../settings.html" aria-label="Settings and versions" title="Settings and versions">⚙</a><button id="resetProgress" class="icon-button small-reset" aria-label="Reset saved progress" title="Reset shopping and cooking progress">↺</button>
+    </div>
+  </header>
+
+  <div id="offlineCookingNote" class="offline-notice" role="status" hidden></div>
+  <main id="main">
+    <section id="view-home" class="view">
+      <div class="hero section-shell">
+        <div class="hero-content">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> AN EVIDENCE-LED KITCHEN · DUBBO, NSW</span>
+          <h1>Eat well.<br><em>Live fully.</em></h1>
+          <p class="hero-lead">Breakfasts, dinners, snacks and four freezer-lunch favourites. Choose your own daily rhythm, with real dates, editable meal times and guided cooking.</p>
+          <div class="hero-actions"><a class="btn btn-primary" href="smart-kitchen.html">Smart Kitchen <span>↗</span></a>
+            <a class="btn btn-primary" href="ten-lunch-cook.html">Cook 10 lunches tonight <span>↗</span></a><a class="btn btn-ghost" href="#plan" data-goto="plan">Plan today <span>↗</span></a><a class="btn btn-ghost" href="recipes-classic.html" data-goto="recipes">Browse recipes <span>↗</span></a>
+            <a class="btn btn-ghost hero-secondary" href="#shop" data-goto="shop">See what to buy <span>↗</span></a>
+            <a class="btn btn-ghost hero-secondary" href="#media" data-goto="media">Listen & watch <span>↗</span></a><a class="btn btn-ghost hero-secondary" href="cooking-methods.html">Compare cooking methods <span>↗</span></a>
+          </div>
+          <div class="hero-facts"><div><strong>20</strong><span>freezer lunch portions (4 recipes × 5)</span></div><div><strong>17</strong><span>meal and snack recipes</span></div><div><strong>7</strong><span>days you can schedule</span></div></div>
+        </div>
+        <div class="hero-art hero-art-photo">
+          <img class="homepage-bowl-photo" src="homepage-bowl.webp" width="1040" height="925" decoding="async" fetchpriority="high" alt="Nourishing bowl of grains, chickpeas, roasted carrots, kale, avocado, tomatoes and lemon, with More plants, less fuss and Made to nourish badges">
+        </div>
+      </div>
+      <section class="intro-note section-shell">
+        <div><span class="section-kicker">THE PHILOSOPHY</span><h2>Small choices.<br><em>Lasting good.</em></h2></div>
+        <p>Real vegetables. Generous legumes. Healthy fats. Quality fish and tofu. It's the overall eating pattern that matters, not the pursuit of one mythical perfect ingredient. The recipe quantities come from the V6 archive, while verified labels and nutrition evidence are clearly identified.</p>
+      </section>
+      <section class="section-shell intro-note"><div><span class="section-kicker">BEYOND THE RECIPE</span><h2>Your longevity <em>guide.</em></h2></div><div><p>Daily habits, practical food swaps, nutrient checks and a clear-eyed look at Blue Zones, Blueprint and NutritionFacts.</p><a class="btn btn-primary" href="longevity.html">Explore the longevity guide ↗</a> <a class="btn btn-outline" href="health-hub.html">All my health apps ↗</a></div></section>
+      <section class="section-shell home-feature">
+        <div class="section-heading"><div><span class="section-kicker">THE FOUR RECIPES</span><h2>Find your next <em>favourite.</em></h2></div><a class="text-link" href="recipes-classic.html" data-goto="recipes">See all recipes ↗</a></div>
+        <div class="recipe-grid" id="featuredCards"></div>
+      </section>
+      <section class="section-shell philosophy-grid">
+        <div><span class="mini-icon">🥬</span><h3>Food first</h3><p>A colourful mix of legumes, wholegrains, vegetables and fruit.</p></div>
+        <div><span class="mini-icon">🫶</span><h3>Made for real life</h3><p>Five servings per cook-up, with cooling and freezing instructions.</p></div>
+        <div><span class="mini-icon">📖</span><h3>Honest science</h3><p>Verified sources, transparent estimates and no misleading lifespan scores.</p></div>
+      </section>
+    </section>
+
+    <section id="view-recipes" class="view hidden section-shell view-body">
+      <div class="page-head"><span class="section-kicker">YOUR RECIPE COLLECTION</span><h1>Good food for <em>every day.</em></h1><p>Choose a breakfast, lunch, dinner or snack. Four original freezer lunches plus adult portion suggestions adapted from historical household recipes.</p></div>
+      <section class="wellbeing-note"><p><strong>New pantry cook-up:</strong> <a href="index.html?cook=pantry-ten#recipes">Pantry 10-lunch recipe — seafood quinoa &amp; tofu curry</a></p><p><strong>Cooking ten work lunches?</strong> Use the <a href="ten-lunch-cook.html">new 5+5 shop-to-freezer guide</a> to check your basket, cook in the right order, and print labels. Your progress stays on this device. Want a soundtrack? <a href="#media">Play music while cooking</a>.</p></section>
+      <p class="wellbeing-note"><span class="note-text"><strong>New:</strong> <a href="smart-kitchen.html">Scan groceries, import recipes, use dated pantry stock and plan a week in Smart Kitchen ↗</a>. No new account required.</span></p><div class="meal-filters" role="group" aria-label="Filter recipes by meal type"><button type="button" data-recipe-type="all" class="is-active" aria-pressed="true">All meals</button><button type="button" data-recipe-type="breakfast">Breakfasts</button><button type="button" data-recipe-type="lunch">Lunches</button><button type="button" data-recipe-type="dinner">Dinners</button><button type="button" data-recipe-type="snack">Snacks</button></div>
+      <div class="recipe-grid" id="recipeCards"></div>
+      <div class="recipe-detail" id="recipeDetail"></div>
+    </section>
+
+    <section id="view-plan" class="view hidden section-shell view-body">
+      <div class="page-head"><span class="section-kicker">MEAL PLANNING THAT FITS YOUR LIFE</span><h1>Your daily <em>rhythm.</em></h1><p>Start with today's actual date in Dubbo (Australia/Sydney). Choose any day, schedule breakfast, lunch, dinner and snacks at exact editable times, and mark meals done. Your schedule stays on this device.</p></div>
+      <div id="planGrid" class="plan-grid"></div>
+      <section id="dataPortability" class="data-portability" aria-labelledby="dataPortabilityHeading">
+        <div><span class="section-kicker">YOUR DATA, YOUR CHOICE</span><h2 id="dataPortabilityHeading">Keep your plans safe.</h2><p>Your recipes, meal plan, pantry, timers and cook-up notes are saved separately in each browser and website domain. <strong>Render and Vercel do not share saved progress.</strong> Export a private backup to move your data or protect it from cleared browser storage.</p></div>
+        <div class="data-portability-actions"><button type="button" id="exportFoodData" class="btn btn-outline">Export private backup ↓</button><label class="btn btn-outline" for="importFoodData">Import private backup ↑</label><input type="file" id="importFoodData" accept=".json,application/json" aria-label="Choose a previous HealthiestFood private backup file"></div>
+        <p id="dataBackupStatus" role="status" aria-live="polite">No data leaves your device unless you choose to export it. Keep downloaded files private.</p>
+      </section>
+      <div class="wellbeing-note"><span>✷</span><p><strong>A gentle reminder:</strong> No exact meal clock guarantees longevity. Eat enough to feel well, change times for your family and skip rigid fasting rules.</p></div>
+    </section>
+
+    <section id="view-shop" class="view hidden section-shell view-body">
+      <div class="page-head"><span class="section-kicker">A SMARTER SUPERMARKET RUN</span><h1>Everything in <em>one basket.</em></h1><p>Select exactly the meals you want to make and how many portions. Your shopping list will combine overlapping ingredients and subtract what you already have. You can also shop from your <button type="button" data-goto="plan" class="inline-plan-link">dated meal plan</button>.</p></div>
+      <p class="wellbeing-note"><span class="note-text"><strong>Just returned from Woolworths?</strong> <a href="ten-lunch-cook.html">Check what you bought and start the ten-lunch cook-up →</a> Supports measured quantities, basket-photo hints and clear cooling steps.</span></p>
+      <p class="verify-shop-note"><a href="product-check.html">Check exact Woolworths Dubbo products, record local prices and stock ↗</a> · <a href="device-timer-check.html">Test timers on your phone ↗</a></p>
+      <p class="wellbeing-note"><span class="note-text"><a href="smart-kitchen.html">Open Smart Kitchen ↗</a> for barcode lookup, a photo/text checker, pantry use-first suggestions and suggested weekly plans. All recognised products require your confirmation.</span></p><section id="customShopping" class="custom-shopping" aria-label="Choose recipes and create a personal shopping list"></section>
+      <section id="pantryLotManager" class="pantry-lot-manager" aria-label="Dated individual pantry packs and leftovers"></section>
+      <details id="legacyV6Shop" class="legacy-basket"><summary>Original V6 full 20-lunch basket — $256.43 historical estimate</summary><p>This archived basket buys ingredients for all four five-portion freezer lunch batches. You do <strong>not</strong> need this entire basket to make one or two recipes. Use the custom list above for smaller shops.</p>
+      <div class="shop-summary">
+        <div><span>Full first-shop estimate</span><strong id="shopTotal">$256.43</strong><small>Includes optional soy and full pantry packs</small></div>
+        <div><span>Still on your list</span><strong id="shopRemaining">—</strong><small id="shopProgress">0 of 35 items ticked</small></div>
+        <div class="shop-summary-action"><button id="copyShop" class="btn btn-primary">Copy unchecked list ↗</button><button id="printShop" class="btn btn-outline">Print list</button></div>
+      </div>
+      <div class="shop-toolbar"><label class="search-control"><span aria-hidden="true">⌕</span><input id="shopSearch" type="search" placeholder="Find an ingredient…" aria-label="Search shopping list"></label><div class="segmented" aria-label="Shopping list filter"><button data-filter="remaining" class="is-active">To buy</button><button data-filter="all">All</button><button data-filter="checked">Ticked</button></div></div>
+      <div id="shoppingList"></div>
+      <div class="disclaimer">Prices use a mix of historical retailer listings, third-party comparisons and estimates, dated 16 October 2026. Availability at your selected Dubbo Woolworths is unverified. Check the current store app and read each product label, particularly for gluten and allergens.</div>
+      </details>
+    </section>
+
+    <section id="view-science" class="view hidden section-shell view-body">
+      <div class="page-head"><span class="section-kicker">NOT HYPE. JUST THE EVIDENCE.</span><h1>What makes this <em>nourishing?</em></h1><p>What research supports, what the supermarket labels actually say, and where the evidence stops.</p></div>
+      <p><a class="btn btn-outline" href="longevity.html">Longevity habits & research guide ↗</a> <a class="btn btn-outline" href="#media">Hear the researchers & watch official safety videos ↗</a> <a class="btn btn-outline" href="cooking-methods.html">Boil, steam, fry or roast? Ingredient-by-ingredient comparisons ↗</a></p>
+      <p class="evidence-chip"><strong>Whole-site nutrition review:</strong> Detailed 17-recipe improvements, Australian food-group targets, meal-timing trials and food-safety priorities. <a href="https://github.com/joshualparris/HealthiestFood/blob/main/WHOLE_SITE_EVIDENCE_REVIEW_2026-10-17.md" target="_blank" rel="noopener noreferrer">Read the evidence audit ↗</a></p>
+      <div class="truth-card"><span class="truth-icon">✷</span><div><h2>There is no scientifically proven “healthiest meal”.</h2><p>These meals reflect food groups associated with healthy dietary patterns. A perfect 100/100 longevity rating would be invented. Individual nutritional needs, the rest of the diet and sustained habits matter.</p></div></div>
+      <p class="media-in-science">Explore the evidence in audio: <a href="#media">Podcasts &amp; official videos ↗</a></p>
+      <div class="science-columns">
+        <div class="science-tile"><span>01 / THE PATTERN</span><h3>Plants, variety and fibre</h3><p>Legumes, vegetables, fruit and wholegrains align with Australian dietary guidance. No single grain or organic label is a longevity guarantee.</p><a href="https://www.nhmrc.gov.au/adg" target="_blank" rel="noopener noreferrer">Australian Dietary Guidelines ↗</a></div>
+        <div class="science-tile"><span>02 / THE OMEGA FATS</span><h3>Marine and plant sources</h3><p>Oily fish provides marine EPA/DHA; walnuts and flax provide ALA. The Heart Foundation recommends oily fish 2–3 times a week within the overall diet.</p><a href="https://www.heartfoundation.org.au/healthy-living/healthy-eating/omega-3-omega-6-heart-health" target="_blank" rel="noopener noreferrer">Heart Foundation ↗</a></div>
+        <div class="science-tile"><span>03 / CALCIUM CLARITY</span><h3>Don't assume from the name</h3><p>The hard tofu lists calcium sulphate but no calcium amount. So Good High Protein Soy is fortified; inspect the carton if you use it to support a dairy-free diet.</p><a href="https://www.woolworths.com.au/shop/productdetails/595465" target="_blank" rel="noopener noreferrer">Check tofu label ↗</a></div>
+        <div class="science-tile"><span>04 / FREEZER SAFETY</span><h3>Cooling is part of cooking</h3><p>NSW guidance: shallow portions, fridge/freezer within two hours, rice stored refrigerated for no more than two days, and reheat leftovers until steaming hot.</p><a href="https://www.foodauthority.nsw.gov.au/consumer/food-extra-care/leftovers" target="_blank" rel="noopener noreferrer">NSW Food Authority ↗</a></div>
+      </div>
+      <section id="scienceEvidenceRegister" aria-label="Evidence status and source traceability for each recipe"></section>
+      <section class="research-details" aria-label="Nutrition fact checks"><div class="section-heading"><div><span class="section-kicker">WHAT EACH LUNCH CONTRIBUTES</span><h2>Evidence-led <em>comparison.</em></h2></div></div><p class="audit-note">The original V6 versions used subjective /100 ratings. We no longer display them as a leaderboard because they cannot measure lifespan or show which meal is scientifically best. Compare ingredients, known label data and unresolved nutrient gaps instead.</p><details class="historical-scorecard"><summary>See historical subjective scores (not a health or longevity ranking)</summary><div id="auditScores" class="audit-scores"></div></details><div class="section-heading evidence-heading"><div><span class="section-kicker">CHECK THE CLAIMS</span><h2>What we <em>know.</em></h2></div></div><div id="auditClaims" class="audit-claims"></div><p class="audit-note">We have not verified a Dubbo Woolworths checkout, local shelf availability, whole-meal nutritional laboratory values, personal nutrient needs or any lifespan prediction. <a href="https://github.com/joshualparris/HealthiestFood/blob/main/SITE_FACT_CHECK.md" target="_blank" rel="noopener noreferrer">Read the full fact-check ledger ↗</a></p></section><div class="section-heading evidence-heading"><div><span class="section-kicker">TRACE EVERY CLAIM</span><h2>The source <em>library.</em></h2></div></div>
+      <section id="nutritionCoverage" aria-label="Retail-label nutrient coverage and uncertainties"></section>
+      <section id="wholeDayReport" aria-label="Australian nutrient analysis of 17 recipes and 7-day menu"></section>
+      <div id="sourceList" class="source-list"></div>
+      <div class="disclaimer">This site is general food information, not individual medical nutrition advice. Some ingredients have AFCD3 generic nutrient estimates; recipes have not been independently tested as cooked meals or assessed for personal nutritional adequacy. Allergen suitability depends on current purchased labels and handling. Price figures are not live Dubbo retail quotes.</div>
+    </section>
+
+    <section id="view-media" class="view hidden section-shell view-body">
+      <div class="page-head">
+        <span class="section-kicker">LISTEN · WATCH · CHECK THE EVIDENCE</span>
+        <h1>Learn the <em>why.</em></h1>
+        <p>Play your own music while you cook, or listen to ABC podcasts without leaving the app. Play, pause, skip, change speed and keep listening while browsing your recipes or research. Official videos and original research remain linked to publishers.</p>
+      </div>
+      <section id="musicCooking" class="music-cooking" aria-labelledby="musicCookingHeading">
+        <div class="music-cooking-head"><span class="section-kicker">MUSIC WHILE COOKING</span><h2 id="musicCookingHeading">Your songs, <em>in the kitchen.</em></h2><p>Play your own music from Google Drive while you cook. It keeps playing when you switch to a recipe, your timers or the shopping list. Starting a song pauses any podcast, and starting a podcast pauses the music.</p></div>
+        <p id="musicMessage" class="music-message" role="status" hidden></p>
+        <div id="musicBody" class="music-body"></div>
+      </section>
+      <div class="media-guide-intro">
+        <div><strong>Hear the explanation</strong><p>Listen to the episode or watch the official video. Play the ABC podcasts directly here using the publisher’s official audio streams. Videos open at their publishers. Podcasts start only when you press Play; you can optionally enable autoplay of the next episode in the player. Nothing is downloaded to this site.</p></div>
+        <div><strong>Check the actual evidence</strong><p>Each entry separately links to official dietary guidance or primary research and explains what the recording <em>doesn't</em> prove.</p></div>
+        <div><strong>No invented certainty</strong><p>No podcast proves that a particular freezer lunch extends lifespan, or validates our local supermarket prices or partial nutrient estimates.</p></div>
+      </div>
+      <div class="media-featured-note"><span aria-hidden="true">✳</span><div><strong>Start here</strong><p>For the overall food pattern, listen to ABC's <a href="https://www.abc.net.au/listen/programs/whats-that-rash/mediterranean-diet-nutrition/104246670" target="_blank" rel="noopener noreferrer">Mediterranean diet episode</a>. For cooking safety, start with <a href="https://www.youtube.com/watch?v=IB2f0C_b32k" target="_blank" rel="noopener noreferrer">FSANZ's leftovers video</a>.</p></div></div>
+      <p class="podcast-inline-help"><span aria-hidden="true">♫</span> Tap <strong>▶ Play here</strong> on any ABC episode. The player appears above the bottom navigation: minimise it with the chevron, or keep it open for seeking and speed controls. Audio continues while browsing in this app, subject to your device’s background-audio rules. You can turn on <strong>Autoplay next podcast</strong> in the expanded player if you want continuous listening; it is off by default.</p>
+      <div id="mediaLibrary" aria-label="Searchable science podcast and video resources"></div>
+      <p class="media-footer-note">ABC podcast audio plays through official RSS streams in our in-app audio player. You can minimise the player and continue browsing, including the cooking and longevity pages. Playback in the background depends on your browser and Android settings. External recordings, video resources and research may change. No sponsorship, and no automatic start unless you have initiated playback and enabled the next-episode toggle. For exact numerical claims about ingredients, rely on Australian Food Composition Database values and current purchased package labels rather than podcast anecdotes.</p>
+    </section>
+
+    <section id="view-guide" class="view hidden section-shell view-body inapp-subpage inapp-immersive" hidden aria-label="Longevity Guide without interrupting podcast playback">
+      <div class="inapp-page-head"><span class="section-kicker">THE LONG GAME · AUDIO STAYS ON</span><h1>Longevity <em>Guide</em></h1><p>Research and practical guidance. Your podcast keeps playing in the compact audio bar.</p></div>
+      <iframe id="foodGuideFrame" scrolling="no" title="HealthiestFood Longevity Guide" loading="lazy" src="longevity.html"></iframe>
+    </section>
+    <section id="view-lab" class="view hidden section-shell view-body inapp-subpage inapp-immersive" hidden aria-label="Cooking Methods Lab without interrupting podcast playback">
+      <div class="inapp-page-head"><span class="section-kicker">EVIDENCE FOR EVERY INGREDIENT · AUDIO STAYS ON</span><h1>Cooking Methods <em>Lab</em></h1><p>Choose foods and compare their methods without stopping your podcast.</p></div>
+      <iframe id="foodLabFrame" scrolling="no" title="HealthiestFood Cooking Methods Lab" loading="lazy" src="cooking-methods.html"></iframe>
+    </section>
+    <section id="view-page" class="view hidden section-shell view-body inapp-subpage inapp-immersive" hidden aria-label="More HealthiestFood tools without interrupting podcast playback">
+      <div class="inapp-page-head"><h1>More <em>tools.</em></h1><p>Podcast playback stays available while you use other HealthiestFood pages.</p></div>
+      <iframe id="foodOtherFrame" scrolling="no" title="Additional HealthiestFood tools" loading="lazy" src="product-check.html"></iframe>
+    </section>
+  </main>
+
+  <div id="cookOverlay" class="cook-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="cookHeading">
+    <div class="cook-panel">
+      <div id="cookContent"></div>
+    </div>
+  </div>
+
+  <div class="section-shell"><p><a href="../../settings.html">Settings · switch website version</a></p></div><footer class="site-footer"><div class="footer-inner"><div><strong>good food<span>.</span></strong><p>Made for the long game. Rooted in evidence, grounded in real life.</p></div><div><a href="#science">Sources & safety</a><a href="#media">Podcasts & videos</a><a href="cooking-methods.html">Cooking methods ↗</a><a href="ten-lunch-cook.html">Cook 10 lunches ↗</a><a href="smart-kitchen.html">Smart Kitchen ↗</a><a href="longevity.html">Longevity guide ↗</a><a href="health-hub.html">My health hub ↗</a><a href="https://github.com/joshualparris/HealthiestFood" target="_blank" rel="noopener noreferrer">GitHub ↗</a><small>V6 · Updated 16 Oct 2026 · All prices indicative</small></div></div></footer>
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <button type="button" data-goto="home" aria-label="Home" title="Home"><span aria-hidden="true">⌂</span><small class="nav-label" aria-hidden="true">Home</small></button>
+    <button type="button" data-goto="recipes" aria-label="Cook: recipes and cooking" title="Cook"><span aria-hidden="true">♨</span><small class="nav-label" aria-hidden="true">Cook</small></button>
+    <button type="button" data-goto="plan" aria-label="Plan: meal planner" title="Plan"><span aria-hidden="true">▦</span><small class="nav-label" aria-hidden="true">Plan</small></button>
+    <button type="button" data-goto="shop" aria-label="Shop: shopping list" title="Shop"><span aria-hidden="true">☑</span><small class="nav-label" aria-hidden="true">Shop</small></button>
+    <button type="button" data-goto="science" aria-label="Learn: nutrition research" title="Learn"><span aria-hidden="true">✧</span><small class="nav-label" aria-hidden="true">Learn</small></button>
+    <button type="button" data-goto="media" aria-label="Media: podcasts, videos and music" title="Media"><span aria-hidden="true">♫</span><small class="nav-label" aria-hidden="true">Media</small></button>
+    <a class="cm-mobile-link" href="cooking-methods.html" aria-label="Methods: compare cooking methods" title="Methods"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13.9a4 4 0 0 1 .4-7.9 5.5 5.5 0 0 1 10.2 0 4 4 0 0 1 1.4 7.9V21H6Z"/><path d="M6 17h12"/></svg><small class="nav-label" aria-hidden="true">Methods</small></a>
+  </nav>
+  <aside id="musicMini" class="music-mini" aria-label="Music while cooking player" hidden><span class="music-mini-icon" aria-hidden="true">♪</span><button type="button" class="music-mini-title" data-music="open" aria-label="Open the music list"><strong id="musicNowTitle">Music</strong><span>Music while cooking</span></button><button type="button" data-music="prev" aria-label="Previous song">⏮</button><button type="button" id="musicToggle" data-music="toggle" aria-label="Play music" aria-pressed="false">▶</button><button type="button" data-music="next" aria-label="Next song">⏭</button></aside>
+  <button id="floatingTimers" class="floating-timers hidden" type="button" aria-label="Open cooking countdown timers">◷ <span id="floatingTimerCount">0</span> <span id="floatingTimerSummary">timers</span></button>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
