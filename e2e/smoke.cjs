@@ -43,6 +43,24 @@ async function main(){
       await page.locator('#view-home').waitFor({state:'visible'});
       assert.match(await page.title(),/Good Food, Long Game/);
     });
+    await check('pantry deep link opens native guided mode and simultaneous timers',async()=>{
+      const p=await browser.newPage({viewport:{width:390,height:844}});
+      const errors=[];p.on('pageerror',e=>errors.push(e.message));
+      await p.goto(base+'/index.html?cook=pantry-ten#recipes',{waitUntil:'domcontentloaded'});
+      await p.locator('#cookOverlay').waitFor({state:'visible'});
+      assert.match(await p.locator('#cookHeading').innerText(),/Seafood quinoa/);
+      assert.match(await p.locator('#cookStepHeading').innerText(),/brown rice/);
+      assert.match(await p.locator('.step-measures').innerText(),/175 g/);
+      await p.locator('#timerToggle').click();
+      await p.locator('#nextStep').click();
+      assert.match(await p.locator('#cookStepHeading').innerText(),/quinoa/);
+      assert.match(await p.locator('.step-measures').innerText(),/200 g/);
+      await p.locator('#timerToggle').click();
+      await p.locator('#nextStep').click();
+      assert.match(await p.locator('.step-measures').innerText(),/250 g/);
+      assert.equal(errors.length,0,errors.join('; '));
+      await p.close();
+    });
     await check('uploaded homepage photograph replaces hero SVG without breaking interactive controls',async()=>{
       const img=page.locator('#view-home img.homepage-bowl-photo');
       assert.equal(await img.count(),1);
@@ -121,7 +139,7 @@ async function main(){
         await guide.close();
       }
     });
-    await check('canonical ingredient IDs connect all 17 meals without changing recipes',async()=>{
+    await check('canonical ingredient IDs connect all 18 recipes without changing recipes',async()=>{
       const stats=await page.evaluate(()=>{
         const c=window.FoodIngredients,recipes=window.FOOD_DATA.recipes;
         if(!c)return null;
@@ -132,10 +150,10 @@ async function main(){
          allergen:c.allergensFor(recipes.find(r=>r.id==="a")).contains};
       });
       assert.ok(stats,'Ingredient registry must load on published host');
-      assert.equal(stats.summary.recipes,17);
-      assert.equal(stats.summary.lines,151);
-      assert.equal(stats.summary.variants,99);
-      assert.equal(stats.summary.identities,62);
+      assert.equal(stats.summary.recipes,18);
+      assert.equal(stats.summary.lines,174);
+      assert.equal(stats.summary.variants,109);
+      assert.equal(stats.summary.identities,72);
       assert.equal(stats.check,'grain-quinoa-dry');
       assert.equal(stats.tofuBrand,'595465');
       assert.equal(stats.tofuGeneric,null);
@@ -296,9 +314,9 @@ async function main(){
       assert.equal(await audioPage.locator('#podcastPlayer').isHidden(),true);
       await audioPage.close();
     });
-    await check('17 recipes and category controls render',async()=>{
+    await check('18 recipes and category controls render',async()=>{
       await page.locator('.mobile-nav [data-goto="recipes"]').click();
-      assert.equal(await page.locator('#recipeCards .recipe-card').count(),17);
+      assert.equal(await page.locator('#recipeCards .recipe-card').count(),18);
       await page.locator('[data-recipe-type="breakfast"]').click();
       assert.equal(await page.locator('#recipeCards .recipe-card').count(),4);
       await page.locator('[data-recipe-type="all"]').click();
@@ -306,7 +324,7 @@ async function main(){
     await check('all seventeen uploaded recipe photographs load and decode in the browser',async()=>{
       const ids=['br-oats','br-eggs','br-smoothie','br-toast','di-lentil','di-chicken','di-chilli','di-stirfry','di-salmon','sn-hummus','a','b','c','d','sn-apple','sn-eggs','sn-berries'];
       assert.equal(await page.locator('#recipeCards img.recipe-card-image').count(),ids.length);
-      assert.equal(await page.locator('#recipeCards .mini-plate').count(),0,'All built-in meals now have their own photographs');
+      assert.equal(await page.locator('#recipeCards .mini-plate').count(),1,'New pantry recipe uses the existing icon fallback');
       for(const id of ids){
         const img=page.locator('#recipeCards .recipe-card:has([data-select="'+id+'"]) img.recipe-card-image');
         assert.equal(await img.count(),1,id);
@@ -327,7 +345,7 @@ async function main(){
     await check('meal filters never leave an unrelated expanded recipe underneath',async()=>{
       const cases=[
         ['breakfast',4,/Berry, chia & walnut overnight oats/],
-        ['lunch',4,/Lemon.paprika sardine bowls/],
+        ['lunch',5,/Lemon.paprika sardine bowls/],
         ['dinner',5,/Tomato lentil/],
         ['snack',4,/Crunchy vegetables/]
       ];
